@@ -5,275 +5,407 @@
 
 **Collect. Protect. Understand. Act.**
 
-A secure evidence workspace evolving into an intelligence platform for organisations that work with sensitive documents and digital media.
+A secure evidence workspace evolving into an intelligence platform for organisations that handle sensitive documents and digital media.
 
-<br/>
+![Project](https://img.shields.io/badge/Project-VIEP-5B5BD6?style=for-the-badge)
+![First Product](https://img.shields.io/badge/First_Product-Secure_Deal_Room-0E7490?style=for-the-badge)
+![Stage](https://img.shields.io/badge/Stage-Product_Development-D97706?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 
-![Status](https://img.shields.io/badge/status-early%20development-8B5CF6?style=for-the-badge)
-![Product](https://img.shields.io/badge/first%20product-Secure%20Deal%20Room-0EA5E9?style=for-the-badge)
-![Roadmap](https://img.shields.io/badge/roadmap-evolving-14B8A6?style=for-the-badge)
-
-<br/>
-
-**The vision:** make evidence easier to collect, safer to manage, and more useful to understand.
+**From scattered files to structured, secure and actionable evidence.**
 
 </div>
 
 ---
 
-## ✦ At a glance
+## 01 · The idea
 
-| | |
-|---|---|
-| **Project** | Visual Intelligence & Evidence Platform (VIEP) |
-| **First product** | Secure Deal Room |
-| **Initial audience** | CA firms, law firms, financial and business advisory firms |
-| **Core problem** | Sensitive client evidence is scattered across email, messaging apps, shared drives and spreadsheets |
-| **Product direction** | Secure collection → evidence management → authorised intelligence → workflows |
-| **Current foundation** | Enterprise Media Storage Service, documented through v0.7.0 |
-| **Project status** | Product and architecture in planned development |
-
-> [!IMPORTANT]
-> VIEP is the planned product direction. The existing repository provides a media-storage foundation; it does **not** mean that the complete Secure Deal Room or AI intelligence platform is already implemented. This README distinguishes existing capabilities from planned work.
-
----
-
-## ◈ The problem we're solving
-
-Organisations routinely ask clients, customers, vendors and external teams to provide important documents and media. Yet the process often looks like this:
-
-```text
-Email attachments ─────┐
-WhatsApp messages ─────┤
-Shared-drive links ────┼──► Manual sorting ──► Spreadsheet tracking
-Scanned documents ─────┤                         │
-Follow-up messages ────┘                         ▼
-                                           Unclear status,
-                                           duplicated effort,
-                                           fragmented access
-```
-
-This creates more than a storage problem.
-
-- **Fragmented collection** — files arrive through channels that are difficult to consolidate.
-- **Unclear requirements** — clients may not know exactly what is still missing.
-- **Manual follow-ups** — employees repeatedly chase documents and update spreadsheets.
-- **Weak context** — files become detached from the client, matter or request they belong to.
-- **Limited traceability** — it can be difficult to understand who uploaded, accessed or changed an item.
-- **Operational friction** — the process becomes harder to manage as client and matter volume grows.
-
-### The VIEP approach
-
-Bring the request, submission, evidence, permissions and review activity into one structured workflow.
-
----
-
-## 🚀 First product: Secure Deal Room
-
-**Secure Deal Room** is the first product planned for VIEP.
-
-It gives a professional firm a dedicated workspace to request confidential information from a client, track submissions and review the evidence in context.
-
-<div align="center">
-
-| Without a structured workflow | With Secure Deal Room |
-|:---:|:---:|
-| Files spread across email and chat | One room for each client or matter |
-| Manual document checklists | A clear evidence checklist |
-| Repeated status follow-ups | Visible submission progress |
-| Generic shared links | Restricted, revocable access |
-| Disconnected file history | Recorded activity and evidence context |
-
-</div>
-
-### Who it's designed for
-
-| Customer segment | Example workflow |
-|---|---|
-| **Chartered Accountancy firms** | Collect financial statements, invoices, tax records and supporting documents. |
-| **Law firms** | Collect contracts, correspondence, identity documents and matter-related evidence. |
-| **Financial & business advisory** | Gather information for due diligence, valuations and transactions. |
-| **Other professional services** | Standardise recurring collection of sensitive client information. |
-
-These are target segments to validate—not claims of existing customers or confirmed market demand.
-
-### How it works
-
-```mermaid
-flowchart TD
-    A[Firm creates workspace] --> B[Create client matter room]
-    B --> C[Add evidence checklist]
-    C --> D[Send client invitation]
-    D --> E[Client uploads files]
-    E --> F[Track submitted and missing items]
-    F --> G[Authorised team review]
-    G --> H[Close room and apply retention policy]
-```
-
-### Core capabilities planned for the first release
-
-| Capability | Why it matters |
-|---|---|
-| Organisation workspaces | Separate each firm's data and administration. |
-| Team membership and roles | Give employees access appropriate to their responsibilities. |
-| Deal Rooms | Keep evidence grouped by client, transaction or matter. |
-| Evidence checklists | Make document requests clear and measurable. |
-| Restricted client links | Reduce onboarding friction for external contributors. |
-| Secure uploads and downloads | Protect evidence in transit and at rest. |
-| Submission tracking | Show which requirements are complete or outstanding. |
-| Activity history | Make important actions reviewable. |
-| Expiry and revocation | End access when it is no longer needed. |
-| Retention workflows | Apply a defined lifecycle to evidence. |
-
----
-
-## 🧭 Product vision
-
-VIEP is intended to grow beyond secure file collection into an evidence lifecycle platform.
-
-
+Organisations exchange important documents and media every day. But evidence collection is often spread across email attachments, messaging applications, shared-drive links and manually maintained spreadsheets.
 
 ```mermaid
 flowchart LR
-    A[Collect] --> B[Protect]
-    B --> C[Organise]
-    C --> D[Understand]
-    D --> E[Act]
+    A["Email attachments"] --> E["Scattered files"]
+    B["Messaging apps"] --> E
+    C["Shared-drive links"] --> E
+    D["Manual spreadsheets"] --> F["Manual tracking"]
+    E --> G["Repeated follow-ups"]
+    F --> G
+    G --> H["Delayed review and limited visibility"]
 ```
 
+VIEP aims to bring the evidence lifecycle into one controlled environment.
 
+### The product in one view
 
-| Platform layer | What it will enable |
-|---|---|
-| **Secure ingestion** | Collect files from clients and authorised external contributors. |
-| **Evidence management** | Organise files by organisation, client, matter, case or project. |
-| **Integrity & audit** | Preserve checksums, timestamps and relevant activity records. |
-| **Media processing** | Generate previews, extract metadata, transcode media and extract video frames. |
-| **Document intelligence** | OCR, text extraction and document classification. |
-| **Visual intelligence** | Image classification, object detection and visual search. |
-| **Audio & video intelligence** | Transcription and timestamped media analysis. |
-| **Evidence search** | Search metadata, extracted text and authorised semantic representations. |
-| **Investigation workspace** | Build collections, annotations and timelines. |
-| **Workflow automation** | Assign reviews, request approvals and trigger notifications. |
-
-> **Build sequence matters:** secure collection and evidence management come first. Advanced AI and investigation features follow only when the foundation is reliable and customer demand is demonstrated.
+```mermaid
+flowchart LR
+    A["COLLECT"] --> B["PROTECT"]
+    B --> C["ORGANISE"]
+    C --> D["UNDERSTAND"]
+    D --> E["ACT"]
+    A --- A1["Client uploads"]
+    B --- B1["Access and encryption"]
+    C --- C1["Rooms and evidence"]
+    D --- D1["Search and intelligence"]
+    E --- E1["Review and workflows"]
+```
 
 ---
 
-## 🔐 Security is a product foundation
+## 02 · First product — Secure Deal Room
 
-VIEP is intended to handle sensitive information. Its security design must be explicit about what the platform can and cannot access.
+**Secure Deal Room** is the first product planned for VIEP: a dedicated workspace for professional firms to request confidential information from clients, track submissions and review evidence.
 
-### Two distinct evidence modes
+| Customer segment | Example use case |
+|---|---|
+| **Chartered Accountancy firms** | Collect financial statements, tax records, invoices and supporting documents. |
+| **Law firms** | Collect contracts, correspondence, identity documents and matter-related evidence. |
+| **Financial and business advisory firms** | Gather information for due diligence, valuations and transactions. |
+| **Professional service firms** | Standardise recurring collection of sensitive client information. |
 
-<table>
-<tr>
-<td width="50%" valign="top">
+These are target segments for customer discovery and validation, not claims of existing customers.
 
-### 🔒 Confidential Evidence Mode
+### End-to-end business workflow
 
-For customers who prioritise confidentiality.
+```mermaid
+flowchart TD
+    A["Firm creates organisation workspace"] --> B["Team member creates a Deal Room"]
+    B --> C["Add client and evidence checklist"]
+    C --> D["Send restricted invitation link"]
+    D --> E["Client opens secure upload portal"]
+    E --> F["Client submits requested files"]
+    F --> G["System records upload and metadata"]
+    G --> H["Firm reviews received and missing items"]
+    H --> I["Authorised team reviews evidence"]
+    I --> J["Room is closed or retained under policy"]
+```
 
-- Encrypt files in the client application before upload.
-- Store ciphertext and limited non-secret metadata.
-- Keep decryption keys under authorised customer control.
-- Do not inspect confidential-mode plaintext for routine server-side analysis.
+### What the customer gets
 
-**Trade-off:** ordinary server-side OCR, malware scanning and AI analysis cannot operate on ciphertext.
+| Capability | Business value |
+|---|---|
+| Client-specific Deal Rooms | Evidence stays connected to the right client or matter. |
+| Evidence checklists | Clear requests and fewer avoidable follow-ups. |
+| Restricted client links | External contributors can submit without full account onboarding, subject to policy. |
+| Submission tracking | Staff can see what has arrived and what is outstanding. |
+| Role-based permissions | Access is aligned with team responsibilities. |
+| Audit history | Important actions become easier to review. |
+| Expiry and revocation | Access can be ended when no longer required. |
+| Retention workflows | Evidence follows a defined lifecycle. |
 
-</td>
-<td width="50%" valign="top">
+---
 
-### 🧠 Intelligence-enabled Evidence Mode
+## 03 · System architecture
 
-For customers who explicitly authorise processing.
+The architecture is designed around a **modular monolith** for the core business application, with isolated workers for asynchronous processing when needed. This keeps the first product practical to build and operate without blocking future scale.
 
-- Use isolated workers for approved processing.
-- Preserve originals separately from derived outputs.
-- Record processing activity and model/tool versions.
-- Apply tenant permissions and retention rules to outputs.
+### High-level architecture
 
-**Trade-off:** this mode does not provide the same zero-knowledge guarantee. Approved processing workers can access plaintext.
+```mermaid
+flowchart TB
+    subgraph USERS["USERS"]
+        FIRM["Firm team"]
+        CLIENT["External client"]
+        ADMIN["Platform administrator"]
+    end
 
-</td>
-</tr>
-</table>
+    subgraph EXPERIENCE["PRESENTATION LAYER"]
+        CONSOLE["Firm web console<br/>React and TypeScript"]
+        PORTAL["Client upload portal<br/>React and TypeScript"]
+    end
+
+    subgraph EDGE["APPLICATION EDGE"]
+        HTTPS["HTTPS and API entry"]
+        AUTH["Authentication and token validation"]
+        RATE["Rate limiting"]
+    end
+
+    subgraph CORE["VIEP CORE - JAVA 21 / SPRING BOOT"]
+        ORG["Organisation and membership"]
+        ROOM["Deal Room and checklist"]
+        EVIDENCE["Evidence and upload"]
+        ACCESS["Authorisation and policy"]
+        AUDIT["Audit and retention"]
+        STORAGE["Storage orchestration"]
+    end
+
+    subgraph DATA["DATA AND OBJECT STORAGE"]
+        DB[("PostgreSQL<br/>Business records")]
+        OBJ[("S3 or MinIO<br/>Original evidence")]
+        REDIS[("Redis<br/>Optional cache")]
+    end
+
+    subgraph WORKERS["ASYNC PROCESSING - AUTHORISED MODE ONLY"]
+        QUEUE[["Durable job queue"]]
+        WORKER["Isolated processing workers"]
+        MEDIA["Media and document processing"]
+        INDEX[("Search index or vectors")]
+    end
+
+    FIRM --> CONSOLE
+    CLIENT --> PORTAL
+    ADMIN --> CONSOLE
+    CONSOLE --> HTTPS
+    PORTAL --> HTTPS
+    HTTPS --> AUTH --> RATE
+    RATE --> ORG
+    RATE --> ROOM
+    RATE --> EVIDENCE
+    RATE --> ACCESS
+    RATE --> AUDIT
+    EVIDENCE --> STORAGE
+    ORG --> DB
+    ROOM --> DB
+    EVIDENCE --> DB
+    ACCESS --> DB
+    AUDIT --> DB
+    STORAGE --> OBJ
+    CORE -.-> REDIS
+    EVIDENCE -.->|"Approved processing request"| QUEUE
+    QUEUE --> WORKER --> MEDIA
+    MEDIA --> OBJ
+    MEDIA --> INDEX
+    WORKER --> DB
+```
+
+<sub>Conceptual target architecture. Components and integrations are planned; this diagram does not represent a fully implemented deployment.</sub>
+
+### Architecture responsibilities
+
+| Component | Responsibility |
+|---|---|
+| React applications | Firm console and external client portal. |
+| Spring Boot core | Business rules, APIs, identity integration, permissions and workflow orchestration. |
+| PostgreSQL | Organisations, memberships, rooms, checklists, policies and audit references. |
+| S3 / MinIO | Original evidence and derived artefacts. |
+| Redis | Optional short-lived cache and rate-limiting support. |
+| Durable queue | Dispatch background work independently of HTTP requests. |
+| Processing workers | Perform authorised document and media processing in isolated environments. |
+| Search layer | Support text, metadata and later semantic retrieval when justified. |
+
+### Core backend domain boundaries
+
+```mermaid
+flowchart TB
+    subgraph BUSINESS["BUSINESS DOMAINS"]
+        ID["Identity"]
+        ORG["Organisation"]
+        MEMBER["Membership"]
+        ROOM["Deal Room"]
+        CLIENT["Client Portal"]
+        EVID["Evidence"]
+        FLOW["Workflow"]
+    end
+
+    subgraph TRUST["TRUST AND GOVERNANCE"]
+        SEC["Security and authorisation"]
+        ENC["Encryption and key management"]
+        AUD["Audit"]
+        RET["Retention and destruction"]
+    end
+
+    subgraph PLATFORM["PLATFORM CAPABILITIES"]
+        UP["Upload"]
+        STORE["Storage"]
+        PROC["Processing"]
+        INTEL["Intelligence"]
+        SEARCH["Search"]
+        NOTIFY["Notifications"]
+    end
+
+    ID --> ORG
+    ORG --> MEMBER
+    MEMBER --> ROOM
+    CLIENT --> ROOM
+    ROOM --> EVID
+    EVID --> UP
+    UP --> STORE
+    EVID --> FLOW
+    SEC --- BUSINESS
+    ENC --- EVID
+    AUD --- BUSINESS
+    RET --- EVID
+    STORE --> PROC --> INTEL --> SEARCH
+    FLOW --> NOTIFY
+```
+
+These are logical ownership boundaries. They do not imply that every domain must become a separate microservice.
+
+---
+
+## 04 · Secure upload and evidence lifecycle
+
+A file is not just an object in a bucket. It is evidence connected to a room, a request, an uploader, access policy and activity history.
+
+### Upload sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant Portal as Client Portal
+    participant API as VIEP API
+    participant DB as PostgreSQL
+    participant Store as Object Storage
+    participant Audit as Audit Service
+
+    Client->>Portal: Open restricted invitation
+    Portal->>API: Validate invitation and room access
+    API->>DB: Check room, expiry and permissions
+    DB-->>API: Access decision
+    API-->>Portal: Upload authorisation
+    Portal->>Store: Upload using scoped permission
+    Store-->>Portal: Upload result
+    Portal->>API: Confirm upload and submit metadata
+    API->>DB: Save evidence record
+    API->>Audit: Record upload event
+    API-->>Portal: Upload receipt and status
+    Portal-->>Client: Show submission confirmation
+```
+
+<sub>Illustrative flow. The exact upload protocol, metadata commit and reconciliation strategy will be defined and tested during implementation.</sub>
+
+### Evidence lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Requested
+    Requested --> Uploading
+    Uploading --> Submitted
+    Uploading --> Failed
+    Failed --> Uploading
+    Submitted --> UnderReview
+    UnderReview --> Accepted
+    UnderReview --> RequiresAttention
+    RequiresAttention --> Submitted
+    Accepted --> Retained
+    Retained --> EligibleForDeletion
+    EligibleForDeletion --> Deleted
+```
+
+A lifecycle state is a business status. It must not be confused with proof of authenticity or legal admissibility.
+
+---
+
+## 05 · Two security modes
+
+Confidentiality and server-side intelligence have different requirements. VIEP separates these modes rather than making an inaccurate claim that both provide the same zero-knowledge guarantee.
+
+```mermaid
+flowchart TB
+    FILE["Evidence submitted by customer"] --> CHOICE{"Customer-selected evidence mode"}
+
+    CHOICE --> CONF["CONFIDENTIAL EVIDENCE MODE"]
+    CHOICE --> INTEL["INTELLIGENCE-ENABLED MODE"]
+
+    CONF --> ENC["Encrypt in client application"]
+    ENC --> CIPHER["Store ciphertext"]
+    CIPHER --> KEY["Keys controlled by authorised users"]
+    KEY --> VIEW["Authorised client-side decryption"]
+
+    INTEL --> POLICY["Explicit processing authorisation"]
+    POLICY --> WORKER["Isolated processing worker"]
+    WORKER --> EXTRACT["OCR, classification and media analysis"]
+    EXTRACT --> DERIVED["Store derived outputs separately"]
+    DERIVED --> REVIEW["Authorised review and audit"]
+```
+
+| Confidential Evidence Mode | Intelligence-enabled Evidence Mode |
+|---|---|
+| Client-side encryption before upload. | Plaintext available to approved processing workers. |
+| Platform stores ciphertext and limited metadata. | Processing creates separate derived outputs. |
+| Server cannot perform ordinary analysis on ciphertext. | OCR, extraction and AI analysis can be enabled with authorisation. |
+| Key recovery and revocation are critical. | Worker isolation and output governance are critical. |
+| No server-side malware scanning of plaintext. | Malware scanning may be possible within the authorised processing boundary. |
+
+**Important:** intelligence-enabled processing does not have the same zero-knowledge property as confidential mode. The platform must state clearly which mode applies to each evidence item or workspace.
 
 ### Evidence trust model
 
-| Layer | What it represents |
+| Evidence type | Meaning |
 |---|---|
-| **Original evidence** | The submitted source file and available source information. |
-| **Integrity information** | Checksums, timestamps and recorded custody-related events. |
-| **Derived evidence** | Previews, extracted text, converted media, frames and machine-generated outputs. |
-| **Verified observations** | Findings reviewed and confirmed by an authorised human. |
+| Original evidence | Submitted source bytes and available source information. |
+| Integrity information | Checksums, timestamps and recorded custody-related events. |
+| Derived evidence | Previews, extracted text, converted media, frames and AI outputs. |
+| Verified observations | Findings reviewed and confirmed by an authorised human. |
 
-A checksum can help detect changes to bytes relative to a known value. It does **not** independently prove who created a file, whether its contents are truthful, or whether an entire chain of custody is authentic.
-
-### Security work that must be engineered and tested
-
-- Tenant isolation and object-level authorisation.
-- Invitation-link expiry, scope and revocation.
-- Encryption, key wrapping, recovery and rotation.
-- Employee offboarding and compromised-device response.
-- Malware handling appropriate to the selected evidence mode.
-- Audit-log integrity and independent verification.
-- Backup, replica and deletion lifecycle.
-- Metadata leakage and access-pattern exposure.
-- Browser application integrity and protection against compromised client code.
-
-> [!WARNING]
-> No compliance certification, legal admissibility guarantee or production security certification is claimed here. Those require defined scope, implementation evidence and independent assessment.
+A checksum helps detect byte-level changes against a known value. It does not independently prove source identity, truthfulness or an entire chain of custody.
 
 ---
 
-## 🏗️ Technology direction
+## 06 · Evidence intelligence pipeline
 
-The architecture is intended to support a dependable first product without introducing distributed-system complexity prematurely.
+The long-term VIEP direction includes processing multiple media types. These capabilities are not part of the initial Secure Deal Room release.
+
+```mermaid
+flowchart TB
+    INGEST["Evidence ingestion"] --> ROUTER{"Identify media type"}
+
+    ROUTER --> DOC["Documents"]
+    ROUTER --> IMG["Images"]
+    ROUTER --> AUD["Audio"]
+    ROUTER --> VID["Video"]
+
+    DOC --> OCR["OCR and text extraction"]
+    IMG --> VISION["Image metadata and visual analysis"]
+    AUD --> SPEECH["Speech-to-text and audio analysis"]
+    VID --> FRAMES["Frame extraction and scene analysis"]
+
+    OCR --> NORMAL["Normalised metadata and derived outputs"]
+    VISION --> NORMAL
+    SPEECH --> NORMAL
+    FRAMES --> NORMAL
+
+    NORMAL --> SEARCH["Search and retrieval"]
+    SEARCH --> REVIEW["Human review and verification"]
+    REVIEW --> ACTION["Reports, timelines and workflows"]
+```
+
+| Media | Future capabilities |
+|---|---|
+| Documents | OCR, text extraction, classification and structured field extraction. |
+| Images | Metadata extraction, object detection, image similarity and annotations. |
+| Audio | Transcription and timestamped text. |
+| Video | Frame extraction, scene summaries and timestamped observations. |
+| Cross-media | Search, evidence collections, timelines and human-reviewed findings. |
+
+AI-generated outputs must remain distinguishable from original evidence and human-verified observations.
+
+---
+
+## 07 · Technology direction
 
 | Layer | Proposed technology | Responsibility |
 |---|---|---|
-| Web application | React · TypeScript · Tailwind CSS | Firm console and client portal |
-| Core backend | Java 21 · Spring Boot | Business workflows, identity, permissions and APIs |
-| Primary business database | PostgreSQL | Organisations, memberships, rooms, checklists and workflow state |
-| Object storage | Amazon S3 · MinIO for local development | Original evidence and derived files |
-| Cache / rate limiting | Redis, where justified | Short-lived state and performance support |
-| Async processing | Managed queue or message broker | Durable background work |
-| Media processing | FFmpeg · isolated workers | Preview generation, transcoding and frame extraction |
-| Intelligence services | Python · selected managed services | OCR, classification and multimodal analysis |
-| Observability | OpenTelemetry · Prometheus · Grafana | Metrics, traces and operational visibility |
-| Testing | JUnit 5 · Mockito · Testcontainers · Playwright · k6 | Unit, integration, E2E and load testing |
-| Delivery | Docker · GitHub Actions · Terraform | Repeatable builds and infrastructure |
+| Frontend | React, TypeScript, Tailwind CSS | Firm console and client portal |
+| Backend | Java 21, Spring Boot | Business rules and APIs |
+| Business database | PostgreSQL | Organisations, rooms, permissions and workflow state |
+| Object storage | Amazon S3; MinIO for local development | Original evidence and derived files |
+| Cache | Redis, where justified | Short-lived state and rate limiting |
+| Async processing | Durable queue or message broker | Background work |
+| Media processing | FFmpeg and isolated workers | Preview generation and media extraction |
+| Intelligence | Python workers and selected managed services | OCR, classification and multimodal analysis |
+| Search | PostgreSQL initially; OpenSearch or vector search when justified | Retrieval |
+| Observability | OpenTelemetry, Prometheus and Grafana | Metrics, traces and operational visibility |
+| Testing | JUnit 5, Mockito, AssertJ, Testcontainers, MockMvc, Playwright and k6 | Unit, integration, E2E and load testing |
+| Delivery | Docker, GitHub Actions and Terraform | Repeatable builds and infrastructure |
 
-<details>
-<summary><strong>Why PostgreSQL for the new business domain?</strong></summary>
-
-The existing storage foundation uses MongoDB for file metadata. The proposed VIEP business domain includes organisations, memberships, rooms, permissions, checklists and workflow state—entities with strong relational constraints.
-
-PostgreSQL is therefore the proposed primary database for the new domain. Whether existing MongoDB metadata is migrated or temporarily coexists with PostgreSQL should be decided during architecture work, not assumed in advance.
-
-</details>
-
-<details>
-<summary><strong>Why a modular monolith first?</strong></summary>
-
-A modular monolith provides clear domain boundaries while keeping deployment, transactions, debugging and local development manageable. Background workers can be separated when workload or reliability requirements justify it. Microservices are not a first-release requirement.
-
-</details>
+**Database direction:** the existing storage foundation uses MongoDB for file metadata. PostgreSQL is proposed as the primary database for the new business domain because organisations, memberships, rooms, permissions and workflow state have relational constraints. A migration or coexistence plan must be designed before implementation.
 
 ---
 
-## 🗺️ Roadmap
+## 08 · Roadmap
 
-The roadmap is a proposed sequence, not a statement that these releases are complete. Priorities and version labels may change as technical findings and customer feedback emerge.
+The roadmap is a proposed sequence. Version labels may change as customer discovery and engineering work reveal what should be prioritised.
 
 <details open>
-<summary><strong>Stage I — Stabilise the foundation · v0.8–v0.12</strong></summary>
+<summary><strong>Stage I — Foundation and security · v0.8 to v0.12</strong></summary>
 
 | Version | Focus | Intended outcome |
 |---|---|---|
 | `v0.7.0` | Existing storage foundation | Documented storage, metadata and analytics capabilities |
-| `v0.8.0` | Repository stabilisation | Security cleanup, reliability fixes, meaningful tests and CI |
+| `v0.8.0` | Repository stabilisation | Security cleanup, reliability fixes, tests and CI |
 | `v0.9.0` | Domain and architecture | Business model, database design, API contracts and module boundaries |
 | `v0.10.0` | Identity and multi-tenancy | Organisations, memberships, roles and tenant isolation |
 | `v0.11.0` | Cryptography and key management | Reviewed encryption, recovery, rotation and revocation design |
@@ -282,7 +414,7 @@ The roadmap is a proposed sequence, not a statement that these releases are comp
 </details>
 
 <details>
-<summary><strong>Stage II — Secure Deal Room · v0.13–v1.0</strong></summary>
+<summary><strong>Stage II — Secure Deal Room · v0.13 to v1.0</strong></summary>
 
 | Version | Focus | Intended outcome |
 |---|---|---|
@@ -295,7 +427,7 @@ The roadmap is a proposed sequence, not a statement that these releases are comp
 </details>
 
 <details>
-<summary><strong>Stage III — Evidence intelligence · v1.1–v1.4</strong></summary>
+<summary><strong>Stage III — Evidence intelligence · v1.1 to v1.4</strong></summary>
 
 | Version | Focus | Intended outcome |
 |---|---|---|
@@ -307,7 +439,7 @@ The roadmap is a proposed sequence, not a statement that these releases are comp
 </details>
 
 <details>
-<summary><strong>Stage IV & V — Enterprise and platform expansion · v1.5–v2.0</strong></summary>
+<summary><strong>Stage IV and V — Enterprise and platform expansion · v1.5 to v2.0</strong></summary>
 
 | Version | Focus | Intended outcome |
 |---|---|---|
@@ -319,18 +451,17 @@ The roadmap is a proposed sequence, not a statement that these releases are comp
 
 ---
 
-## 📦 Existing engineering foundation
+## 09 · Existing engineering foundation
 
-VIEP evolves from the **Enterprise Media Storage Service**. The following list describes the capabilities documented for the existing `v0.7.0` foundation.
+VIEP evolves from the Enterprise Media Storage Service. The following capabilities are documented for the existing `v0.7.0` foundation; they should not be mistaken for completed VIEP product functionality.
 
 <details>
-<summary><strong>View documented v0.7.0 capabilities</strong></summary>
+<summary><strong>View documented v0.7.0 storage capabilities</strong></summary>
 
 - Spring Boot 3 and Java 21 application foundation.
 - Maven-based build.
 - MongoDB-backed file metadata.
-- MinIO integration.
-- AWS S3 SDK v2 integration.
+- MinIO integration and AWS S3 SDK v2 integration.
 - Bucket create, delete, list and existence operations.
 - Object upload, download, delete, list, copy, move and rename operations.
 - Streaming upload support.
@@ -346,54 +477,21 @@ VIEP evolves from the **Enterprise Media Storage Service**. The following list d
 
 </details>
 
-### Foundation versus planned product
-
 | Area | Existing documented foundation | Still required |
 |---|---|---|
 | Storage | Object and bucket operations | Tenant-aware evidence policies and client workflows |
 | Metadata | File metadata and search | Organisations, rooms, clients and checklists |
 | Security | Validation and exception handling | Full identity, multi-tenancy, fine-grained authorisation and key management |
-| Audit | Metadata and lifecycle information | Purpose-designed, tamper-evident activity history |
-| User experience | Storage APIs and API documentation | Firm console and client portal |
-| Retention | Archive, restore and deletion operations | Policy-driven retention and verifiable deletion processes |
+| Audit | Metadata and lifecycle information | Purpose-designed activity history |
+| Experience | Storage APIs and API documentation | Firm console and client portal |
+| Retention | Archive, restore and deletion operations | Policy-driven retention and verifiable deletion |
 | Intelligence | Storage analytics | Document, image, audio and video analysis pipelines |
 
 ---
 
-## 📈 Validate the business, not just the technology
+## 10 · Proposed backend module structure
 
-The product direction is a hypothesis until it is tested with real firms and real workflows.
-
-### Questions to validate
-
-- How do firms currently request and receive client documents?
-- Which parts of the process consume the most staff time?
-- How often are submissions incomplete or delayed?
-- What security, privacy and retention requirements are mandatory?
-- Who owns the purchasing decision and budget?
-- Which existing tools would customers replace—or continue using?
-- What would make a firm trust a new platform with sensitive evidence?
-
-### Pilot metrics
-
-| Metric | What it tells us |
-|---|---|
-| Time from request to complete submission | Whether collection delays are reduced |
-| Follow-ups per matter | Whether manual chasing is reduced |
-| Complete submission rate | Whether requests are clearer |
-| Staff time spent organising evidence | Whether administrative effort falls |
-| Active rooms per firm | Whether the workflow is adopted |
-| Client upload completion rate | Whether the portal is usable |
-| Failed uploads and support incidents | Whether the product is reliable |
-| Repeat usage and renewal | Whether the product delivers ongoing value |
-
-**The first milestone is not a massive object count or a complex AI demo. It is a small group of firms repeatedly using—and being willing to pay for—the core workflow.**
-
----
-
-## 🧱 Proposed backend domain structure
-
-This is the intended logical structure as the application evolves. It is not a claim that every module currently exists.
+This is a target logical structure, not a claim that every module already exists.
 
 ```text
 com.viep
@@ -425,84 +523,60 @@ com.viep
 
 ---
 
-## 🎯 First-release focus
+## 11 · What success looks like
 
-<details open>
-<summary><strong>In scope for Secure Deal Room v1.0</strong></summary>
+The first commercial milestone is not a large object count or an advanced AI demo. It is a small group of firms repeatedly using—and being willing to pay for—the core workflow.
 
-- [ ] Organisation and team workspaces
-- [ ] Membership and role management
-- [ ] Deal Rooms linked to a client or matter
-- [ ] Configurable evidence checklists
-- [ ] Restricted client invitations
-- [ ] Secure file upload and download
-- [ ] Upload status and evidence metadata
-- [ ] Access expiry and revocation
-- [ ] Activity history
-- [ ] Retention and deletion workflows
-- [ ] Firm-facing and client-facing web experiences
-- [ ] Tested tenant and object-level authorisation
-
-</details>
-
-<details>
-<summary><strong>Not required for the first release</strong></summary>
-
-- General-purpose AI investigation suite
-- Real-time video analytics
-- Large-scale GPU infrastructure
-- Every possible third-party integration
-- Microservices for every domain
-- Multi-cloud deployment
-- Claims of guaranteed authenticity or legal admissibility
-- Unverified compliance or security certifications
-
-</details>
+| Pilot metric | What it measures |
+|---|---|
+| Time from request to complete submission | Whether collection delays are reduced. |
+| Follow-ups per matter | Whether manual chasing is reduced. |
+| Complete submission rate | Whether evidence requests are clear. |
+| Staff time spent organising evidence | Whether administrative effort falls. |
+| Active rooms per firm | Whether the workflow is adopted. |
+| Client upload completion rate | Whether the portal is usable. |
+| Failed uploads and support incidents | Whether the product is reliable. |
+| Repeat usage and renewal | Whether the product delivers continuing value. |
 
 ---
 
-## ⚙️ Engineering principles
+## 12 · Engineering principles
 
-1. **Preserve originals.** Keep source evidence separate from previews, conversions and AI-generated outputs.
-2. **Enforce tenant boundaries.** Check authorisation at both application and data-access layers.
-3. **Treat storage and metadata as separate failure domains.** Design reconciliation for partial failures.
-4. **Use scoped access.** Prefer short-lived, limited upload and download permissions.
-5. **Keep secrets out of source control.** Externalise credentials and rotate anything that may have been exposed.
-6. **Make processing traceable.** Record processing status and relevant model/tool versions.
-7. **Test security boundaries.** Test denied access and cross-tenant isolation, not only successful requests.
-8. **Scale from evidence.** Measure workload, reliability and cost before adding infrastructure complexity.
-
----
-
-## 🤝 Contributing
-
-The project is evolving from a media-storage foundation toward a secure evidence workflow product.
-
-Contributions should prioritise:
-
-- Correctness and security.
-- Clear domain boundaries.
-- Meaningful automated tests.
-- Recoverable failure handling.
-- Maintainable implementation.
-- Demonstrable customer value.
-
-Before proposing a large architectural change, explain the business or operational problem it solves.
+- Preserve original evidence and separate it from derived artefacts.
+- Enforce tenant isolation at both application and data-access layers.
+- Authorise every sensitive object operation; do not rely only on UI visibility.
+- Use short-lived, scoped access mechanisms for external uploads and downloads.
+- Keep secrets out of source control and rotate exposed credentials.
+- Treat object storage and database updates as separate failure domains; design reconciliation.
+- Use durable asynchronous processing for work that must survive application restarts.
+- Version processing logic and record model/tool versions for derived outputs.
+- Test denied access and cross-tenant isolation, not only successful requests.
+- Prefer a modular monolith until operational evidence justifies service extraction.
+- Measure performance and cost before introducing complex infrastructure.
 
 ---
 
-## ✦ Long-term ambition
+## 13 · Project status
 
-VIEP starts by helping professional firms **collect and manage evidence better**.
+VIEP is evolving from a media-storage engineering foundation toward a secure evidence workflow product and, later, a broader visual intelligence platform.
 
-Over time, the platform aims to help organisations **search, understand and act on that evidence**—across documents, images, audio and video, with transparent permissions and traceable processing.
+- **Existing foundation:** documented storage, metadata and analytics capabilities at `v0.7.0`.
+- **Next engineering focus:** stabilise the repository, improve tests and reliability, and define the new business domain.
+- **First product target:** Secure Deal Room.
+- **Long-term direction:** evidence intelligence across documents, images, audio and video.
+
+No claim is made that the complete product, security modes or future intelligence pipeline is already implemented.
+
+---
 
 <div align="center">
 
+## ◈ VIEP
+
 ### Collect with confidence. Understand with context.
 
-**VIEP — Visual Intelligence & Evidence Platform**
+**Visual Intelligence & Evidence Platform**
 
-<sub>Early-stage product vision · Roadmap subject to validation</sub>
+<sub>Product vision and engineering roadmap · Subject to customer validation</sub>
 
 </div>
